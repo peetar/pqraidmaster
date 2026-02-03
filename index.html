@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EverQuest Raid Master v0.1</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>⚔️ EverQuest Raid Master</h1>
+      <p class="version">v0.1.0</p>
+    </header>
+
+    <main>
+      <!-- File Selection / Mode Selection -->
+      <section class="control-panel">
+        <div class="mode-selector">
+          <button id="selectFileBtn" class="btn btn-primary">Select Log File</button>
+          <button id="simulatorBtn" class="btn btn-secondary">Demo Mode (Simulator)</button>
+        </div>
+        <div id="fileInfo" class="file-info hidden">
+          <span class="status-indicator"></span>
+          <span id="fileName">No file selected</span>
+        </div>
+      </section>
+
+      <!-- Simulator Controls (hidden by default) -->
+      <section id="simulatorControls" class="simulator-controls hidden">
+        <h3>🎮 Simulator Controls</h3>
+        <div class="sim-buttons">
+          <button class="btn btn-sm" onclick="simulator.sendTell('Tankadin', 'ri pls')">Tell: ri pls</button>
+          <button class="btn btn-sm" onclick="simulator.sendTell('Wizzy', 'raid invite please')">Tell: raid invite please</button>
+          <button class="btn btn-sm" onclick="simulator.sendTell('Clericx', 'inv')">Tell: inv</button>
+          <button class="btn btn-sm" onclick="simulator.sendWhoResults()">Send /who Results</button>
+          <button class="btn btn-sm" onclick="simulator.sendGuildChat('Raidleader', 'everyone check in!')">Guild Chat</button>
+        </div>
+      </section>
+
+      <!-- Status and Stats -->
+      <section class="stats-panel">
+        <div class="stat-card">
+          <div class="stat-label">Monitoring</div>
+          <div id="monitoringStatus" class="stat-value">Stopped</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Invites Queued</div>
+          <div id="queueCount" class="stat-value">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total Copied</div>
+          <div id="totalCopied" class="stat-value">0</div>
+        </div>
+      </section>
+
+      <!-- Invite Queue -->
+      <section class="queue-section">
+        <h3>📋 Invite Queue</h3>
+        <div id="inviteQueue" class="invite-queue">
+          <p class="empty-state">No pending invites</p>
+        </div>
+      </section>
+
+      <!-- Current Command Display -->
+      <section id="commandDisplay" class="command-display hidden">
+        <h3>✨ Ready to Paste</h3>
+        <div class="command-box">
+          <code id="currentCommand"></code>
+          <button id="copyBtn" class="btn btn-copy">Copy Again</button>
+        </div>
+        <p class="hint">Command automatically copied to clipboard!</p>
+      </section>
+
+      <!-- Log Viewer -->
+      <section class="log-viewer">
+        <h3>📜 Recent Log Activity</h3>
+        <div id="logContent" class="log-content">
+          <p class="empty-state">Waiting for log data...</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>All processing happens locally in your browser. No data is sent anywhere.</p>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script src="config.js"></script>
+  <script src="logParser.js"></script>
+  <script src="clipboardManager.js"></script>
+  <script src="fileMonitor.js"></script>
+  <script src="simulator.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
