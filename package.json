@@ -1,0 +1,22 @@
+{
+  "name": "eq-raid-master",
+  "version": "0.1.0",
+  "description": "EverQuest raid management tool with automatic invite detection and clipboard integration",
+  "main": "index.html",
+  "scripts": {
+    "dev": "python -m http.server 8000",
+    "preview": "npx serve ."
+  },
+  "keywords": [
+    "everquest",
+    "raid",
+    "gaming",
+    "log-parser"
+  ],
+  "author": "",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yourusername/pqraidmaster.git"
+  }
+}
