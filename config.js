@@ -19,13 +19,20 @@ const CONFIG = {
   ],
 
   // Keywords that indicate a group invite request (case insensitive)
+  // Matches: #invite, #inv, invite, inv (with optional please/pls)
   groupInviteKeywords: [
-    'inv pls',
+    '#invite please',
+    '#invite pls',
+    '#inv please',
+    '#inv pls',
+    'invite please',
     'invite pls',
     'inv please',
-    'invite please',
-    'inv',
-    'invite'
+    'inv pls',
+    '#invite',
+    '#inv',
+    'invite',
+    'inv'
   ],
 
   // Maximum number of log lines to display
