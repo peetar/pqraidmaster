@@ -135,9 +135,9 @@ class LogParser {
    */
   generateInviteCommand(playerName, type = 'raid') {
     if (type === 'group') {
-      return `#invite ${playerName}`;
+      return `/say #invite ${playerName}`;
     }
-    return `#raidinvite ${playerName}`;
+    return `/say #raidinvite ${playerName}`;
   }
 }
 
