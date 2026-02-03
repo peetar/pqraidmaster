@@ -2,7 +2,7 @@
 
 const CONFIG = {
   // Keywords that indicate a raid invite request (case insensitive)
-  // Matches: #raidinvite, #ri, raidinvite, ri (with optional please/pls)
+  // Matches: #raidinvite, #ri, raidinvite, ri (MUST include please/pls)
   raidInviteKeywords: [
     '#raidinvite please',
     '#raidinvite pls',
@@ -11,15 +11,11 @@ const CONFIG = {
     'raidinvite please',
     'raidinvite pls',
     'ri please',
-    'ri pls',
-    '#raidinvite',
-    '#ri',
-    'raidinvite',
-    'ri'
+    'ri pls'
   ],
 
   // Keywords that indicate a group invite request (case insensitive)
-  // Matches: #invite, #inv, invite, inv (with optional please/pls)
+  // Matches: #invite, #inv, invite, inv (MUST include please/pls)
   groupInviteKeywords: [
     '#invite please',
     '#invite pls',
@@ -28,11 +24,7 @@ const CONFIG = {
     'invite please',
     'invite pls',
     'inv please',
-    'inv pls',
-    '#invite',
-    '#inv',
-    'invite',
-    'inv'
+    'inv pls'
   ],
 
   // Maximum number of log lines to display
