@@ -99,23 +99,44 @@ class LogParser {
   }
 
   /**
-   * Check if a message contains raid invite keywords
+   * Check if a message contains invite keywords and determine type
    * @param {string} message - The message to check
-   * @returns {boolean}
+   * @returns {Object|null} - {type: 'raid'|'group'} or null
    */
-  isInviteRequest(message) {
+  getInviteRequestType(message) {
     const lowerMessage = message.toLowerCase().trim();
-    return CONFIG.inviteKeywords.some(keyword =>
+    
+    // Check for raid invite first (more specific)
+    const isRaidInvite = CONFIG.raidInviteKeywords.some(keyword =>
       lowerMessage.includes(keyword.toLowerCase())
     );
+    
+    if (isRaidInvite) {
+      return { type: 'raid' };
+    }
+    
+    // Check for group invite
+    const isGroupInvite = CONFIG.groupInviteKeywords.some(keyword =>
+      lowerMessage.includes(keyword.toLowerCase())
+    );
+    
+    if (isGroupInvite) {
+      return { type: 'group' };
+    }
+    
+    return null;
   }
 
   /**
-   * Generate a raid invite command for a player
+   * Generate an invite command for a player
    * @param {string} playerName - Name of the player to invite
+   * @param {string} type - Type of invite: 'raid' or 'group'
    * @returns {string}
    */
-  generateInviteCommand(playerName) {
+  generateInviteCommand(playerName, type = 'raid') {
+    if (type === 'group') {
+      return `#invite ${playerName}`;
+    }
     return `#raidinvite ${playerName}`;
   }
 }

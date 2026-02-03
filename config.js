@@ -2,14 +2,22 @@
 
 const CONFIG = {
   // Keywords that indicate a raid invite request (case insensitive)
-  inviteKeywords: [
+  raidInviteKeywords: [
     'ri pls',
     'raid invite',
     'ri please',
-    'inv',
-    'invite',
     'raid inv',
     'ri'
+  ],
+
+  // Keywords that indicate a group invite request (case insensitive)
+  groupInviteKeywords: [
+    'inv pls',
+    'invite pls',
+    'inv please',
+    'invite please',
+    'inv',
+    'invite'
   ],
 
   // Maximum number of log lines to display

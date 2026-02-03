@@ -129,8 +129,9 @@ class RaidMasterApp {
    * @param {Object} parsed - Parsed tell data
    */
   handleTell(parsed) {
-    if (logParser.isInviteRequest(parsed.message)) {
-      const command = logParser.generateInviteCommand(parsed.from);
+    const inviteType = logParser.getInviteRequestType(parsed.message);
+    if (inviteType) {
+      const command = logParser.generateInviteCommand(parsed.from, inviteType.type);
       this.executeCommand(command);
       this.highlightLastLogLine();
     }

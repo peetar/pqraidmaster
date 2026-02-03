@@ -88,6 +88,14 @@ class LogSimulator {
   }
 
   /**
+   * Simulate a group invite request
+   * @param {string} playerName - Name of the player
+   */
+  sendGroupInviteRequest(playerName) {
+    this.sendTell(playerName, 'inv pls');
+  }
+
+  /**
    * Simulate /who command results
    */
   sendWhoResults() {
