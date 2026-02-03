@@ -33,6 +33,9 @@ const CONFIG = {
   // Minimum time between auto-copies (milliseconds) to prevent spam
   copyThrottle: 500,
 
+  // Enable sound notifications when commands are copied
+  soundNotifications: true,
+
   // Log patterns (regex)
   patterns: {
     // [Mon Jan 01 12:00:00 2026] Playername tells you, 'message'

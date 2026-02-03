@@ -25,10 +25,48 @@ class ClipboardManager {
       this.lastCopyTime = now;
       this.totalCopied++;
       console.log(`Copied to clipboard: ${text}`);
+      
+      // Play sound notification if enabled
+      if (CONFIG.soundNotifications) {
+        this.playNotificationSound();
+      }
+      
       return true;
     } catch (err) {
       console.error('Failed to copy to clipboard:', err);
+      
+      // Check if it's a visibility issue
+      if (document.hidden) {
+        console.warn('Page is hidden - clipboard write may have failed');
+      }
+      
       return false;
+    }
+  }
+
+  /**
+   * Play a notification sound
+   */
+  playNotificationSound() {
+    try {
+      // Create a simple beep using Web Audio API
+      const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+      const oscillator = audioContext.createOscillator();
+      const gainNode = audioContext.createGain();
+      
+      oscillator.connect(gainNode);
+      gainNode.connect(audioContext.destination);
+      
+      oscillator.frequency.value = 800; // Frequency in Hz
+      oscillator.type = 'sine';
+      
+      gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+      gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.1);
+      
+      oscillator.start(audioContext.currentTime);
+      oscillator.stop(audioContext.currentTime + 0.1);
+    } catch (err) {
+      console.error('Failed to play notification sound:', err);
     }
   }
 

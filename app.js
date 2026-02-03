@@ -5,9 +5,11 @@ class RaidMasterApp {
     this.inviteQueue = [];
     this.logLines = [];
     this.isSimulatorMode = false;
+    this.isVisible = !document.hidden;
 
     this.initializeUI();
     this.checkBrowserSupport();
+    this.monitorVisibility();
   }
 
   /**
@@ -48,6 +50,21 @@ class RaidMasterApp {
       document.getElementById('selectFileBtn').disabled = true;
       document.getElementById('selectFileBtn').textContent = 'Not Supported';
     }
+  }
+
+  /**
+   * Monitor page visibility for clipboard warnings
+   */
+  monitorVisibility() {
+    document.addEventListener('visibilitychange', () => {
+      this.isVisible = !document.hidden;
+      
+      if (document.hidden) {
+        console.warn('Page is now hidden - clipboard may not work!');
+      } else {
+        console.log('Page is now visible - clipboard should work');
+      }
+    });
   }
 
   /**
@@ -175,6 +192,10 @@ class RaidMasterApp {
     if (success) {
       this.displayCurrentCommand(command);
       this.updateStats();
+    } else {
+      // Still display the command even if copy failed
+      this.displayCurrentCommand(command);
+      this.showNotification('⚠️ Auto-copy may have failed - click "Copy Again" button', 'warning');
     }
   }
 
