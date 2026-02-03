@@ -2,11 +2,19 @@
 
 const CONFIG = {
   // Keywords that indicate a raid invite request (case insensitive)
+  // Matches: #raidinvite, #ri, raidinvite, ri (with optional please/pls)
   raidInviteKeywords: [
-    'ri pls',
-    'raid invite',
+    '#raidinvite please',
+    '#raidinvite pls',
+    '#ri please',
+    '#ri pls',
+    'raidinvite please',
+    'raidinvite pls',
     'ri please',
-    'raid inv',
+    'ri pls',
+    '#raidinvite',
+    '#ri',
+    'raidinvite',
     'ri'
   ],
 

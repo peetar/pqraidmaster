@@ -114,6 +114,9 @@ class RaidMasterApp {
         break;
 
       case 'guild':
+        this.handleGuildMessage(parsed);
+        break;
+
       case 'raid':
         // Just log these for now
         break;
@@ -129,6 +132,19 @@ class RaidMasterApp {
    * @param {Object} parsed - Parsed tell data
    */
   handleTell(parsed) {
+    const inviteType = logParser.getInviteRequestType(parsed.message);
+    if (inviteType) {
+      const command = logParser.generateInviteCommand(parsed.from, inviteType.type);
+      this.executeCommand(command);
+      this.highlightLastLogLine();
+    }
+  }
+
+  /**
+   * Handle a guild chat message
+   * @param {Object} parsed - Parsed guild data
+   */
+  handleGuildMessage(parsed) {
     const inviteType = logParser.getInviteRequestType(parsed.message);
     if (inviteType) {
       const command = logParser.generateInviteCommand(parsed.from, inviteType.type);
